@@ -1,0 +1,9 @@
+server:
+  port: 2828
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://discovery-server:1654/eureka/
+  instance:
+    prefer-ip-address: true
