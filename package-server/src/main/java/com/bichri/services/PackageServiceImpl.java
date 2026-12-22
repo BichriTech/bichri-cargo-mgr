@@ -1,9 +1,6 @@
 package com.bichri.services;
 
-import com.bichri.dtos.ClientDto;
-import com.bichri.dtos.PackAPIResponseDto;
-import com.bichri.dtos.PackageDto;
-import com.bichri.dtos.TravelDto;
+import com.bichri.dtos.*;
 import com.bichri.entities.EmailRequest;
 import com.bichri.entities.Package;
 import com.bichri.entities.SmsRequest;
@@ -71,12 +68,12 @@ public class PackageServiceImpl implements PackageService {
             String headerCode = String.join("-", "PCK", String.valueOf(rdNumber), "00-");
             long nbPack = packageRepo.count();
 
-            TravelDto travel = travelFeignClient.getTravelByCode(packageDto.getTravelCode());
+            TravelAPIResponseDto travel = travelFeignClient.getTravelByCode(packageDto.getTravelCode());
             ClientDto client = clientFeignClient.getClientByCode(packageDto.getCodeClient());
             Package savedPackage = packageMapper.DtoToModel(packageDto);
 
             savedPackage.setCodeClient(client.getCodeClient());
-            savedPackage.setTravelCode(travel.getTravelCode());
+            savedPackage.setTravelCode(travel.getTravelDto().getTravelCode());
             savedPackage.setPackageStatus(PackageStatus.PENDING);
             savedPackage.setPackageCode(headerCode + (nbPack + 1));
 
@@ -88,7 +85,7 @@ public class PackageServiceImpl implements PackageService {
 //            PhoneNumber To = new PhoneNumber(client.getPhone());
 //            PhoneNumber From = new PhoneNumber(twilioConfiguration.getPhoneNumber());
             String message = "Dear " + client.getFirstName() +
-                    " your package from " + travel.getOrigin() + " has been pickup, the weight is: "
+                    " your package from " + travel.getTravelDto().getOrigin() + " has been pickup, the weight is: "
                     + savedPackage.getWeight() + " pounds and service amount is $ " + savedPackage.getPrice() + "\n"
                     + " Thank you and see you later";
 
@@ -103,7 +100,7 @@ public class PackageServiceImpl implements PackageService {
                 SimpleMailMessage mailMessage = new SimpleMailMessage();
                 mailMessage.setFrom(fromEmail);
                 mailMessage.setTo(client.getEmail());
-                mailMessage.setSubject("Package from " + travel.getOrigin() + " pickup");
+                mailMessage.setSubject("Package from " + travel.getTravelDto().getOrigin() + " pickup");
                 mailMessage.setText(message);
                 mailSender.send(mailMessage);
             }
