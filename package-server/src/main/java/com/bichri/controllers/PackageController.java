@@ -1,6 +1,7 @@
 package com.bichri.controllers;
 
 import com.bichri.dtos.PackageDto;
+import com.bichri.dtos.TravelDto;
 import com.bichri.services.PackageService;
 import lombok.AllArgsConstructor;
 import org.springframework.http.MediaType;
@@ -36,5 +37,11 @@ public class PackageController {
     @GetMapping(path = "/packages/image-view/{id}", produces = MediaType.IMAGE_PNG_VALUE)
     public ResponseEntity<byte[]> gettingPackageImage(@PathVariable("id") String packageId) throws IOException {
         return ResponseEntity.ok().body(packageService.getPackageImage(packageId));
+    }
+
+    @PutMapping("/packages/{id}")
+    public ResponseEntity<PackageDto> updatingPackages(@PathVariable("id") String packageId, @RequestBody PackageDto updatedPackage){
+        URI uri = URI.create(ServletUriComponentsBuilder.fromCurrentContextPath().path("/packages").toUriString());
+        return ResponseEntity.created(uri).body(packageService.updatePackage(packageId, updatedPackage));
     }
 }
