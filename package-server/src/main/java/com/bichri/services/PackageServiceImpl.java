@@ -173,8 +173,26 @@ public class PackageServiceImpl implements PackageService {
     }
 
     @Override
-    public PackageDto updatePackage(Long packageID, PackageDto packageDto) {
-        return null;
+    public PackageDto updatePackage(String packageID, PackageDto updatedPackage) {
+
+        Package pack = packageRepo.findById(packageID).orElseThrow(
+                ()-> new PackageAPIException(HttpStatus.NOT_FOUND, "Package not found")
+        );
+
+        TravelAPIResponseDto travel = travelFeignClient.getTravelByCode(updatedPackage.getTravelCode());
+        ClientDto client = clientFeignClient.getClientByCode(updatedPackage.getCodeClient());
+
+        pack.setTravelCode(travel.getTravelDto().getTravelCode());
+        pack.setCodeClient(client.getCodeClient());
+        pack.setDetails(updatedPackage.getDetails());
+        pack.setWeight(updatedPackage.getWeight());
+        pack.setPrice(updatedPackage.getPrice());
+        pack.setReceiveDate(updatedPackage.getReceiveDate());
+        pack.setNbPackage(updatedPackage.getNbPackage());
+        packageRepo.save(pack);
+
+
+        return packageMapper.ModelToDto(pack);
     }
 
     @Override

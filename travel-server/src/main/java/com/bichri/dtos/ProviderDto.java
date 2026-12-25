@@ -12,6 +12,7 @@ import lombok.Setter;
 @AllArgsConstructor
 @NoArgsConstructor
 public class ProviderDto {
+    private Long id;
     private String codeProvider;
     private String firstName;
     private String lastName;

@@ -53,4 +53,16 @@ public class TravelController {
         return ResponseEntity.ok(travelService.getTravelByCode(travelCode));
     }
 
+    @PatchMapping("/travels/{id}/closed")
+    public ResponseEntity<String> closeATravel(@PathVariable("id") Long travelId){
+        travelService.closeTravel(travelId);
+        return ResponseEntity.ok("Travel closed successfully !");
+    }
+
+    @PatchMapping("/travels/{id}/opened")
+    public ResponseEntity<String> openATravel(@PathVariable("id") Long travelId){
+        travelService.openTravel(travelId);
+        return ResponseEntity.ok("Travel opened successfully !");
+    }
+
 }

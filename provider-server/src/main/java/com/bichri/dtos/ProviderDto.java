@@ -8,6 +8,7 @@ import lombok.Setter;
 @Getter
 @Setter
 public class ProviderDto {
+    private Long id;
     private String codeProvider;
     private String firstName;
     private String lastName;

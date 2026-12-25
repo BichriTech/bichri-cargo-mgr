@@ -34,7 +34,7 @@ public class TravelServiceImpl implements TravelService {
                         travel.getCodeProvider());
 
         if(check != null){
-            throw new TravelAPIException(HttpStatus.ALREADY_REPORTED, "Travel already schedule");
+            throw new TravelAPIException(HttpStatus.CONFLICT, "Travel already scheduled");
         }
         else {
             Random random = new Random();
@@ -57,23 +57,21 @@ public class TravelServiceImpl implements TravelService {
     @Override
     public TravelDto updateTravel(Long travelId, TravelDto updatedTravel) {
 
-        Travel travel = travelRepo.findById(travelId).get();
-        if(travel == null){
-            throw new TravelAPIException(HttpStatus.NOT_FOUND, "Travel not found");
-        }
-        else {
-            ProviderDto provider = providerFeignClient.getProviderByCode(updatedTravel.getCodeProvider());
-            travel.setDepartureDate(updatedTravel.getDepartureDate());
-            travel.setArrivalDate(updatedTravel.getArrivalDate());
-            travel.setOrigin(updatedTravel.getOrigin());
-            travel.setDestination(updatedTravel.getDestination());
-            travel.setCodeProvider(provider.getCodeProvider());
-            travel.setStatus(updatedTravel.getStatus());
-            travel.setUpdatedAt(LocalDate.now());
+        Travel travel = travelRepo.findById(travelId)
+                .orElseThrow(() -> new TravelAPIException(HttpStatus.NOT_FOUND, "Travel not found"));
 
-            travelRepo.save(travel);
-            return travelMapper.ModelToDto(travel);
-        }
+        ProviderDto provider = providerFeignClient.getProviderByCode(updatedTravel.getCodeProvider());
+
+        travel.setDepartureDate(updatedTravel.getDepartureDate());
+        travel.setArrivalDate(updatedTravel.getArrivalDate());
+        travel.setOrigin(updatedTravel.getOrigin());
+        travel.setDestination(updatedTravel.getDestination());
+        travel.setCodeProvider(provider.getCodeProvider());
+        travel.setStatus(updatedTravel.getStatus());
+        travel.setUpdatedAt(LocalDate.now());
+
+        travelRepo.save(travel);
+        return travelMapper.ModelToDto(travel);
     }
 
     @Override
@@ -95,7 +93,9 @@ public class TravelServiceImpl implements TravelService {
     @Override
     public TravelAPIResponseDto getTravelById(Long travelId) {
 
-        Travel travel = travelRepo.findById(travelId).get();
+        Travel travel = travelRepo.findById(travelId)
+                .orElseThrow(() -> new TravelAPIException(HttpStatus.NOT_FOUND, "Travel not found"));
+
         ProviderDto providerDto = providerFeignClient.getProviderByCode(travel.getCodeProvider());
 
         TravelDto travelDto = new TravelDto(
@@ -125,6 +125,11 @@ public class TravelServiceImpl implements TravelService {
     @Override
     public TravelAPIResponseDto getTravelByCode(String travelCode) {
         Travel travel = travelRepo.findByTravelCode(travelCode);
+
+        if (travel == null) {
+            throw new TravelAPIException(HttpStatus.NOT_FOUND, "Travel not found");
+        }
+
         ProviderDto provDto = providerFeignClient.getProviderByCode(travel.getCodeProvider());
 
         TravelDto travelDto = new TravelDto(
@@ -144,5 +149,23 @@ public class TravelServiceImpl implements TravelService {
         travelAPIResponseDto.setTravelDto(travelDto);
 
         return travelAPIResponseDto;
+    }
+
+    @Override
+    public void closeTravel(Long travelId) {
+        Travel travel = travelRepo.findById(travelId).orElseThrow(
+                () -> new TravelAPIException(HttpStatus.NOT_FOUND, "Travel id " + travelId + " not found")
+        );
+        travel.setStatus(TravelStatus.CLOSED);
+
+    }
+
+    @Override
+    public void openTravel(Long travelId) {
+        Travel travel = travelRepo.findById(travelId).orElseThrow(
+                () -> new TravelAPIException(HttpStatus.NOT_FOUND, "Travel id " + travelId + " not found")
+        );
+        travel.setStatus(TravelStatus.OPENED);
+
     }
 }

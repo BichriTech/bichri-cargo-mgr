@@ -18,7 +18,7 @@ public interface PackageService {
 
     String uploadPackageImage(MultipartFile file) throws IOException;
     byte [] getPackageImage(String packageId) throws IOException;
-    PackageDto updatePackage(Long packageID, PackageDto packageDto);
+    PackageDto updatePackage(String packageID, PackageDto updatedPackage);
     void cancelPackage(Long packageID) ;
     void setPackageReadyForPickUp(Long packageId);
     PackAPIResponseDto getPackageById(Long packageId);

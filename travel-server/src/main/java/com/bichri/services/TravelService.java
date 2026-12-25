@@ -13,4 +13,8 @@ public interface TravelService {
     List<TravelDto> getCurrentTravels();
 
     TravelAPIResponseDto getTravelByCode(String travelCode);
+
+    void closeTravel(Long travelId);
+
+    void openTravel(Long travelId);
 }

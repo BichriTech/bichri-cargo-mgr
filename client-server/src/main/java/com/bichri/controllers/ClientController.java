@@ -1,6 +1,7 @@
 package com.bichri.controllers;
 
 import com.bichri.dtos.ClientDto;
+import com.bichri.entities.Client;
 import com.bichri.services.ClientService;
 import dbviews.ClientList;
 import lombok.AllArgsConstructor;
@@ -32,7 +33,7 @@ public class ClientController {
     }
 
     @GetMapping("/clients")
-    public ResponseEntity<List<ClientList>> gettingClient(){
+    public ResponseEntity<List<Client>> gettingClient(){
         return ResponseEntity.ok().body(clientService.getAllClients());
     }
 

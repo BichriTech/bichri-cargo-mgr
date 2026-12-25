@@ -93,8 +93,8 @@ public class ClientServiceImpl implements ClientService {
     }
 
     @Override
-    public List<ClientList> getAllClients() {
-        return clientListRepo.listClient();
+    public List<Client> getAllClients() {
+        return clientRepo.displayClients();
     }
 
     @Override

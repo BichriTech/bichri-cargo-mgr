@@ -14,6 +14,7 @@ import java.net.URI;
 
 @RestController
 @AllArgsConstructor
+@CrossOrigin("*")
 public class PackageController {
 
     private PackageService packageService;
