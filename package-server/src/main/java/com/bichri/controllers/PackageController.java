@@ -12,6 +12,7 @@ import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import java.io.IOException;
 import java.net.URI;
+import java.util.List;
 
 @RestController
 @AllArgsConstructor
@@ -43,5 +44,10 @@ public class PackageController {
     public ResponseEntity<PackageDto> updatingPackages(@PathVariable("id") String packageId, @RequestBody PackageDto updatedPackage){
         URI uri = URI.create(ServletUriComponentsBuilder.fromCurrentContextPath().path("/packages").toUriString());
         return ResponseEntity.created(uri).body(packageService.updatePackage(packageId, updatedPackage));
+    }
+
+    @GetMapping("/packages")
+    public ResponseEntity<List<PackageDto>> gettingAllPackages(){
+        return ResponseEntity.ok().body(packageService.getAllCurrentsPackages());
     }
 }

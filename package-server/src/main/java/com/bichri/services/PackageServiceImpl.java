@@ -25,6 +25,7 @@ import java.net.URI;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.List;
 import java.util.Random;
 import java.util.UUID;
 
@@ -193,6 +194,11 @@ public class PackageServiceImpl implements PackageService {
 
 
         return packageMapper.ModelToDto(pack);
+    }
+
+    @Override
+    public List<PackageDto> getAllCurrentsPackages() {
+        return packageMapper.ModelsToDtoList(packageRepo.getAllCurrentPackages());
     }
 
     @Override
