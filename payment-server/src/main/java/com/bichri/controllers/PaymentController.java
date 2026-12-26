@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import java.net.URI;
+import java.util.List;
 
 @RestController
 @AllArgsConstructor
@@ -22,6 +23,11 @@ public class PaymentController {
         URI uri = URI.create(ServletUriComponentsBuilder.fromCurrentContextPath().path("/payments/save").toUriString());
         return ResponseEntity.created(uri).body(paymentService.savePayment(payment));
 
+    }
+
+    @GetMapping("/payments")
+    public ResponseEntity<List<PaymentDto>> gettingPayments(){
+        return ResponseEntity.ok(paymentService.displayAllPayment());
     }
 
     @DeleteMapping("/payments/{id}")

@@ -80,8 +80,8 @@ public class PaymentServiceImpl implements PaymentService {
     }
 
     @Override
-    public List<PackageDto> displayAllPayment() {
-        return List.of();
+    public List<PaymentDto> displayAllPayment() {
+        return paymentMapper.ModelsToDtoList(paymentRepo.getAllPayments());
     }
 
     @Override
@@ -99,7 +99,7 @@ public class PaymentServiceImpl implements PaymentService {
         packageFeignClient.markPendingPackage(payment.getPackageCode());
 
         paymentRepo.delete(payment);
-
-
     }
+
+
 }

@@ -9,6 +9,6 @@ public interface PaymentService {
 
     PaymentDto savePayment(PaymentDto paymentDto);
     PaymentDto updatePayment(String paymentId, PaymentDto updatedPayment);
-    List<PackageDto> displayAllPayment();
+    List<PaymentDto> displayAllPayment();
     void cancelPayment(String invoiceNumber);
 }
