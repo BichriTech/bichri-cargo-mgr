@@ -14,4 +14,7 @@ public interface AccountService {
     AccountDto getAccountByAccountNumber(String accountNumber);
     List<AccountDto> getActiveAccounts();
 
+    void creditAccount(String codeProvider, double amount);
+
+    void debitAccount(String codeProvider, double amount);
 }

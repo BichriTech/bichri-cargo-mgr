@@ -50,4 +50,21 @@ public class PackageController {
     public ResponseEntity<List<PackageDto>> gettingAllPackages(){
         return ResponseEntity.ok().body(packageService.getAllCurrentsPackages());
     }
+
+    @GetMapping("/packages/by/{code}")
+    public ResponseEntity<PackageDto> gettingPackageByCode(@PathVariable("code") String codePackage){
+        return ResponseEntity.ok(packageService.getPackageByCode(codePackage));
+    }
+
+    @PutMapping("/packages/payed/{code}")
+    public ResponseEntity<Void> markingPayedPackage(@PathVariable("code") String packageCode){
+        packageService.markPackagePayed(packageCode);
+        return ResponseEntity.ok().build();
+    }
+
+    @PutMapping("/packages/pending/{code}")
+    public ResponseEntity<String> markingPendingPackage(@PathVariable("code") String packageCode){
+        packageService.markPendingPackage(packageCode);
+        return ResponseEntity.ok().build();
+    }
 }

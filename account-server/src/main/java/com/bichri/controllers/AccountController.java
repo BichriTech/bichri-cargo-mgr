@@ -47,4 +47,18 @@ public class AccountController {
     public ResponseEntity<AccAPIResponseDto> gettingAccountById(@PathVariable("id") Long accountId){
         return ResponseEntity.ok(accountService.getAccountById(accountId));
     }
+
+    @PutMapping("/accounts/credit/{codeProvider}")
+    public ResponseEntity<Void> creditingAccount(@PathVariable("codeProvider") String codeProvider,
+                                                 @RequestParam("amount") double amount) {
+        accountService.creditAccount(codeProvider, amount);
+        return ResponseEntity.ok().build();
+    }
+
+    @PutMapping("/accounts/debit/{codeProvider}")
+    public ResponseEntity<Void> debitingAccount(@PathVariable("codeProvider") String codeProvider,
+                                                 @RequestParam("amount") double amount) {
+        accountService.debitAccount(codeProvider, amount);
+        return ResponseEntity.ok().build();
+    }
 }

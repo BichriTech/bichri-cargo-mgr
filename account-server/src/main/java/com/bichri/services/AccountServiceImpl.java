@@ -115,4 +115,27 @@ public class AccountServiceImpl implements AccountService {
     public List<AccountDto> getActiveAccounts() {
         return accountMapper.ModelsToDtoList(accountRepo.getAllActiveAccounts());
     }
+
+    @Override
+    public void creditAccount(String codeProvider, double amount) {
+
+        if(amount <= 0){
+            throw new AccountAPIException(HttpStatus.BAD_REQUEST, "Amount must be greater than 0");
+        }
+        if(accountRepo.addToBalance(codeProvider, amount) == 0){
+            throw new AccountAPIException(HttpStatus.NOT_FOUND, "Account not found");
+        }
+    }
+
+    @Override
+    public void debitAccount(String codeProvider, double amount) {
+
+        if(amount <= 0){
+            throw new AccountAPIException(HttpStatus.BAD_REQUEST, "Amount must be greater than 0");
+        }
+        if(accountRepo.minusToBalance(codeProvider, amount) < 0){
+            throw new AccountAPIException(HttpStatus.NOT_FOUND, "No enough fund on balance");
+        }
+    }
+
 }

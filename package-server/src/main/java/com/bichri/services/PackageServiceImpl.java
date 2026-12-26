@@ -202,17 +202,47 @@ public class PackageServiceImpl implements PackageService {
     }
 
     @Override
-    public void cancelPackage(Long packageID) {
+    public void cancelPackage(String packageCode) {
 
     }
 
     @Override
-    public void setPackageReadyForPickUp(Long packageId) {
+    public void setPackageReadyForPickUp(String packageCode) {
 
     }
 
     @Override
     public PackAPIResponseDto getPackageById(Long packageId) {
         return null;
+    }
+
+    @Override
+    public PackageDto getPackageByCode(String codePackage) {
+        return packageMapper.ModelToDto(packageRepo.findByPackageCode(codePackage));
+    }
+
+    @Override
+    public void markPackagePayed(String packageCode) {
+
+        Package pack = packageRepo.findByPackageCode(packageCode);
+        if (pack == null) {
+            throw new PackageAPIException(HttpStatus.NOT_FOUND, "Package not found");
+        }
+
+        pack.setPackageStatus(PackageStatus.PAID);
+        packageRepo.save(pack);
+    }
+
+    @Override
+    public void markPendingPackage(String packageCode) {
+
+        Package pack = packageRepo.findByPackageCode(packageCode);
+        if (pack == null) {
+            throw new PackageAPIException(HttpStatus.NOT_FOUND, "Package not found");
+        }
+
+        pack.setPackageStatus(PackageStatus.PENDING);
+        packageRepo.save(pack);
+
     }
 }

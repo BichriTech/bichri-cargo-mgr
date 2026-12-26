@@ -23,7 +23,13 @@ public interface PackageService {
 
     List<PackageDto> getAllCurrentsPackages();
 
-    void cancelPackage(Long packageID) ;
-    void setPackageReadyForPickUp(Long packageId);
+    void cancelPackage(String packageCode) ;
+    void setPackageReadyForPickUp(String packageCode);
     PackAPIResponseDto getPackageById(Long packageId);
+
+    PackageDto getPackageByCode(String codePackage);
+
+    void markPackagePayed(String packageCode);
+
+    void markPendingPackage(String packageCode);
 }

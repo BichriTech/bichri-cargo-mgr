@@ -16,4 +16,6 @@ public interface PackageRepo extends MongoRepository<Package, String> {
 
     List<Package> findAllByOrderByReceiveDateDesc();
 
+    Package findByPackageCode(String packageCode);
+
 }
